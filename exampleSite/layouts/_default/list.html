@@ -35,7 +35,7 @@
     {{- end }}
 </ul>
 {{- end }}
-  {{ .Content }}
+  {{ partialCached "content" . . }}
 </article>
 
 {{ end }}
