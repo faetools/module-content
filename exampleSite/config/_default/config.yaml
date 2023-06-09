@@ -1,0 +1,4 @@
+title: Example Calendly Site
+module:
+  imports:
+    - path: github.com/faetools/module-content
