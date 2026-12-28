@@ -3,6 +3,28 @@
 
 [![Template Reference](https://img.shields.io/badge/reference-templates-blue)](docs/reference.md) ![Template Coverage](https://img.shields.io/badge/template_coverage-100%25-brightgreen)
 
+<h3 align="center">A Hugo page's content, without non-breaking spaces</h3>
+
+A Hugo module with one partial, `content`, which returns the content of a page with its non-breaking spaces made normal ones. Text copied from elsewhere is often full of them, and lines then break in odd places or not at all.
+
+## Usage
+
+Import the module in the site's configuration:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/module-content
+```
+
+Then use the partial in the site's layouts in place of `{{ .Content }}`:
+
+```go-html-template
+{{ partialCached "content" . . }}
+```
+
+Every non-breaking space goes, one written as `&nbsp;` on purpose too.
+
 ## Additional Information
 
 - [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
